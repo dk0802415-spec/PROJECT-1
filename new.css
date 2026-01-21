@@ -1,0 +1,537 @@
+/* GLOBAL STYLES FIX: Ensure HTML and Body fill the viewport */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- FIX 1: Set minimum height on root elements --- */
+        html, body {
+            height: 100%; /* Important for proper height calculation */
+            /* Using min-height: 100vh ensures the page starts at full viewport height */
+            min-height: 100vh;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            max-width: 1700px; /* Standard website width */
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        h1, h2 {
+            font-family: Copperplate Gothic Bold;
+            font-weight: 900;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+        }
+
+        /* --- 1. HEADER & NAVIGATION --- */
+        .main-header {
+            position :fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999;
+            background: rgb(255, 255, 255);
+            /* padding: 15px 0;
+            border-bottom: 1px solid #eee; */
+            /* Added fixed height to accurately calculate 100vh - header height */
+            /* height: 70px;  */
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 82%;
+        }
+
+        .logo {
+            font-family: Rockwell Extra Bold;
+            font-size: 2.1em;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            font-size: 1.7em;
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li a {
+            padding: 0 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #555;
+            transition: color 0.2s;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: black;
+        }
+
+        .nav-icons i {
+            margin-left: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            color: #333;
+        }
+
+        
+.input {
+  border: 2px solid transparent;
+  width: 15em;
+  height: 2.5em;
+  padding-left: 0.8em;
+  outline: none;
+  overflow: hidden;
+  background-color: #f3f3f3;
+  border-radius: 10px;
+  transition: all 0.5s;
+}
+
+.input:hover,
+.input:focus {
+  border: 2px solid #4a9dec;
+  box-shadow: 0px 0px 0px 7px rgb(74, 157, 236, 20%);
+  background-color: white;
+}
+
+
+        /* --- 2. HERO SECTION --- */
+        .hero-section {
+            margin-top: 80px;
+            margin-bottom: 80px;
+            /* --- FIX 2: Use vh to make it fill the screen height --- */
+            /* We subtract the header height (70px) to ensure only the content below it is full height */
+            min-height: calc(100vh - 70px); 
+            
+            padding: 0; /* Removing top/bottom padding here since it's now full height */
+            background: white;
+            justify-content: space-evenly;
+            /* Ensures content is centered vertically within the full screen height */
+            display: flex; 
+            align-items: center; 
+            background:radial-gradient(white)
+            
+        }
+
+        .hero-content {
+            /* Now that hero-section is flex, hero-content needs full width */
+            width: 100%; 
+            padding: 80px 0 50px 0; /* Add back padding to the content block */
+            
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 8em; /* Large, bold text as per template */
+            line-height: 0.9;
+            margin-bottom: 20px;
+            padding-left: 30px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            padding-left: 50px;
+            max-width: 400px;
+            margin-bottom: 30px;
+        }
+
+        .hero-image-container {
+            flex: 1.2;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 5px; 
+        }
+
+        .hero-buttons .btn {
+            margin-left: 35px;
+            padding: 12px 25px;
+            font-weight: bold;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: black;
+            color: white;
+            margin-right: 15px;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid #ccc;
+            color: #555;
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+        }
+        .btn-secondary:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* --- 4. FEATURED PRODUCTS (2 COLUMNS) --- */
+        .featured-products {
+            background-color:white;
+            padding-bottom: 50px;
+            padding-top: 50px;
+        }
+
+        .featured-category {
+            width: 100%;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            text-align: center;
+            font-size:40px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; 
+            gap: 20px;
+        }
+
+        .grid-item {
+            background:linear-gradient(rgb(139, 137, 139),whitesmoke);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .large-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Hover Overlay for Large Images */
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-end;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .large-img:hover .overlay {
+            opacity: 1;
+        }
+
+        .explore-btn {
+            background-color: white;
+            color: black;
+            padding: 8px 15px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+
+        /* Small Items Column */
+        .small-items-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .small-item {
+            display: flex;
+            background-color: #ffffff;
+            padding:15px;
+            border-radius: 5px;
+        }
+
+        .small-item img {
+            width: 200px;
+            height: 370px;
+            object-fit: cover;
+            margin-right: 15px;
+            border-radius: 3px;
+        }
+
+        .small-item-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .small-item-text h4 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .small-item-text a {
+            font-size: 0.9em;
+            color: #555;
+            font-weight: bold;
+        }
+
+        /* --- 5. OUR COLLECTION SECTION --- */
+        .our-collection {
+            padding: 50px 0;
+        }
+
+        .our-collection h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .collection-nav {
+            margin-bottom: 40px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .coll-btn {
+            padding: 8px 20px;
+            border: 1px solid #ccc;
+            background: white;
+            border-radius: 50px;
+            font-size: 0.9em;
+        }
+
+        .coll-btn.active {
+            background: black;
+            color: white;
+            border-color: black;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background:linear-gradient(lightgrey,white );
+            text-align: center;
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Product Card Hover Actions */
+        .hover-actions {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 0;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-out;
+        }
+
+        .product-card:hover .hover-actions {
+            transform: translateY(0);
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            margin: 0 5px;
+            background: black;
+            color: white;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+
+        .buy-btn {
+            background: #FF4500; /* Orange color for Buy Now */
+        }
+
+        .product-name {
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .product-info {
+            padding-bottom: 15px;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-right: 10px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+
+        /* --- 6. CLOTH AND FOOTWEAR COLLECTION BLOCK --- */
+        .cloth-footwear-collection {
+            padding: 50px 0;
+        }
+
+        .cloth-footwear-collection .section-title {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .footer-block {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-image-text {
+            flex: 1;
+            position: relative;
+        }
+
+        .footer-image-text img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .footer-dark-content {
+            flex: 1.2;
+            background: black;
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .footer-dark-content h2 {
+            font-size: 3em;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        /* --- RESPONSIVENESS (Basic Mobile Layout) --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links {
+                display: none; 
+            }
+            .nav-icons {
+                order: 1;
+            }
+            .logo {
+                order: 2;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 3.5em;
+            }
+            .hero-buttons {
+                display: flex;
+                justify-content: center;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr; 
+            }
+
+            .small-items-column {
+                flex-direction: column; /* Changed back to column for better mobile stacking */
+            }
+
+            .collection-grid {
+                grid-template-columns: repeat(2, 1fr); 
+            }
+
+            .footer-block {
+                flex-direction: column;
+            }
+            .footer-dark-content {
+                padding: 30px;
+            }
+            .footer-dark-content h2 {
+                font-size: 2em;
+            }
+        }
+
+        /* FOOTER */
+footer {
+    font-size:smaller ;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px 20px;
+    background: #111;
+    color: #fff;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    margin: 5px 0;
+}
+
+.footer-left img {
+    width: 70px;
+}
+
+.social-icons span {
+    margin-right: 10px;
+    font-size: 20px;
+}
+
+.copy {
+    text-align: center;
+    padding: 15px;
+    background: #000;
+    color: #fff;
+}
